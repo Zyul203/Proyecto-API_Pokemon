@@ -1,5 +1,6 @@
 package com.example.proyecto_api_pokemon.ui.theme
 
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
@@ -47,4 +48,44 @@ val LightColorScheme = lightColorScheme(
     error = pkLight_error,
     errorContainer = pkLight_errorContainer
 )
-val
+
+//DARK THEME
+
+val pkRedDark_primary = Color(0xFFFFB4AB)
+val pkRedDark_onPrimary = Color(0xFF690005)
+val pkRedDark_primaryContainer = Color(0xFF93000A)
+val pkRedDark_onPrimaryContainer = Color(0xFFFFDAD5)
+val pkBlueDark_secondary = Color(0xFFB7C4FF)
+val pkBlueDark_onSecondary = Color(0xFF00227A)
+val pkBlueDark_secondaryContainer = Color(0xFF1E3A8A)
+val pkBlueDark_onSecondaryContainer = Color(0xFFDCE1FF)
+val pkAmberDark_tertiaryContainer = Color(0xFF5B4300)
+val pkAmberDark_onTertiaryContainer = Color(0xFFFFE08A)
+val pkDark_surface = Color(0xFF1A1110)
+val pkDark_surfaceContainerLow = Color(0xFF231918)
+val pkDark_surfaceContainer = Color(0xFF271D1C)
+val pkDark_outline = Color(0xFFA08C8A)
+val pkDark_outlineVariant = Color(0xFF534341)
+val pkDark_error = Color(0xFFF2B8B5)
+val pkDark_errorContainer = Color(0xFF8C1D18)
+
+val DarkColorScheme = darkColorScheme(
+    primary = pkRedDark_primary,
+    onPrimary = pkRedDark_onPrimary,
+    primaryContainer = pkRedDark_primaryContainer,
+    onPrimaryContainer = pkRedDark_onPrimaryContainer,
+    secondary = pkBlueDark_secondary,
+    onSecondary = pkBlueDark_onSecondary,
+    secondaryContainer = pkBlueDark_secondaryContainer,
+    onSecondaryContainer = pkBlueDark_onSecondaryContainer,
+    tertiaryContainer = pkAmberDark_tertiaryContainer,
+    onTertiaryContainer = pkAmberDark_onTertiaryContainer,
+    background = pkDark_surface,
+    surface = pkDark_surface,
+    surfaceContainerLow = pkDark_surfaceContainerLow,
+    surfaceContainer = pkDark_surfaceContainer,
+    outline = pkDark_outline,
+    outlineVariant = pkDark_outlineVariant,
+    error = pkDark_error,
+    errorContainer = pkDark_errorContainer
+)
