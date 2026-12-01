@@ -1,5 +1,6 @@
 package com.example.proyecto_api_pokemon
 
+import Screen.Screen1
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -20,10 +21,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             ProyectoAPI_PokemonTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    Screen1( modifier = Modifier.padding(innerPadding))
                 }
             }
         }
