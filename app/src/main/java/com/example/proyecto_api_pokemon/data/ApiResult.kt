@@ -1,7 +1,5 @@
 package com.example.proyecto_api_pokemon.data
 
-package com.example.proyecto_api_pokemon.data
-
 import com.example.proyecto_api_pokemon.data.remote.dto.ApiErrorResponse
 import com.google.gson.Gson
 import retrofit2.HttpException
