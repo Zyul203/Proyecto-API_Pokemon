@@ -22,7 +22,7 @@ import com.example.proyecto_api_pokemon.ui.theme.pkDark_error
 import com.example.proyecto_api_pokemon.ui.theme.pkRedDark_onPrimary
 
 @Composable
-fun Screen1() {
+fun Screen1(modifier: Modifier) {
     val colorScheme = MaterialTheme.colorScheme
     val typography = MaterialTheme.typography
     Box(
@@ -57,6 +57,6 @@ fun Screen1() {
 @Composable
 fun prueba() {
     ProyectoAPI_PokemonTheme {
-        Screen1()
+        Screen1(modifier = Modifier)
     }
 }
