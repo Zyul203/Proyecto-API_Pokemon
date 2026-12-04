@@ -1,11 +1,19 @@
 package com.example.proyecto_api_pokemon.ui.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import com.example.proyecto_api_pokemon.R
+
+
 
 val POKEMON_REGION = listOf("Kanto", "Johto", "Hoenn", "Sinnoh", "Unova", "Kalos", "Alola", "Galar")
 
@@ -20,3 +28,20 @@ fun PokeballGraphic(modifier: Modifier = Modifier, isPlaceholder: Boolean = fals
         contentDescription = if (isPlaceholder) "Image without Pokemon" else "Pokeball", contentScale = ContentScale.Fit,
         modifier = modifier)
 }
+
+
+@Composable
+fun LevelBadge(level: Int, text1: String? = null, modifier: Modifier = Modifier)
+{
+    Surface(modifier = modifier, shape = CircleShape,
+        color = MaterialTheme.colorScheme.onTertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer)
+    {
+        Text(text = text1 ?: "Nv. $level",
+        style = MaterialTheme.typography.labelMedium,
+        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+        )
+    }
+}
+
+
+
