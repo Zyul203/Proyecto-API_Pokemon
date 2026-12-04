@@ -1,6 +1,16 @@
 package com.example.proyecto_api_pokemon.ui.components
 
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.unit.dp
 
 data class PokemonTypeColor(val label: String, val color: Color)
 
@@ -28,4 +38,20 @@ fun getPokemonTypeColor(apiType: String): PokemonTypeColor = when (apiType.lower
     "fairy" -> PokemonTypeColor("Hada", Color(0xFFEE99AC))
 
     else -> PokemonTypeColor(apiType, Color(0xFFFFFFFF))
+}
+
+@Composable
+fun TypeChip(apiType: String, modifier: Modifier = Modifier)
+{
+    val styleC = getPokemonTypeColor(apiType)
+    val contentColor = if (styleC.color.luminance() > 0.5f) Color(0xFF1C1B1F) else Color.White
+
+    Surface(
+        modifier = modifier, shape = RoundedCornerShape(8.dp),
+        color = styleC.color, contentColor = contentColor
+    )
+    {
+        Text( text = styleC.label, style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
+    }
 }
