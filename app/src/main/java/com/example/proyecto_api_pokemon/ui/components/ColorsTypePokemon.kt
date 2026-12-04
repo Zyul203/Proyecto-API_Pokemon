@@ -44,7 +44,7 @@ fun getPokemonTypeColor(apiType: String): PokemonTypeColor = when (apiType.lower
 fun TypeChip(apiType: String, modifier: Modifier = Modifier)
 {
     val styleC = getPokemonTypeColor(apiType)
-    val contentColor = if (styleC.color.luminance() > 0.5f) Color(0xFF1C1B1F) else Color.White
+    val contentColor = if (styleC.color.luminance() > 0.5f) Color.Black else Color.White
 
     Surface(
         modifier = modifier, shape = RoundedCornerShape(8.dp),
@@ -52,6 +52,7 @@ fun TypeChip(apiType: String, modifier: Modifier = Modifier)
     )
     {
         Text( text = styleC.label, style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+        )
     }
 }
