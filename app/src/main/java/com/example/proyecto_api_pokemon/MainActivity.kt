@@ -1,6 +1,6 @@
 package com.example.proyecto_api_pokemon
 
-import Screen.Screen1
+import ScreenSplash.Screen.Screen1
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent

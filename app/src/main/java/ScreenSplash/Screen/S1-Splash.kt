@@ -1,4 +1,4 @@
-package Screen
+package ScreenSplash.Screen
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -18,8 +18,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.proyecto_api_pokemon.ui.theme.ProyectoAPI_PokemonTheme
-import com.example.proyecto_api_pokemon.ui.theme.pkDark_error
-import com.example.proyecto_api_pokemon.ui.theme.pkRedDark_onPrimary
 
 @Composable
 fun Screen1(modifier: Modifier) {
@@ -47,6 +45,9 @@ fun Screen1(modifier: Modifier) {
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Spacer(modifier = Modifier.weight(1f))
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Surface()
+            }
         }
     }
 }
