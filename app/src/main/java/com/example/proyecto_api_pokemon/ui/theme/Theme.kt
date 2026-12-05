@@ -10,7 +10,7 @@ import androidx.compose.ui.platform.LocalContext
 
 
 @Composable
-fun ProyectoAPI_PokemonTheme(
+fun PokemonTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit)
