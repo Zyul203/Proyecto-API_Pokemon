@@ -19,8 +19,8 @@ import com.example.proyecto_api_pokemon.di.AppContainer
 import com.example.proyecto_api_pokemon.ui.screens.auth.LoginScreen
 import com.example.proyecto_api_pokemon.ui.screens.auth.RegisterScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.PokemonDetailScreen
-import com.example.proyecto_api_pokemon.ui.screens.pokemon.PokemonFormScreen
-import com.example.proyecto_api_pokemon.ui.screens.pokemon.PokemonListScreen
+import com.example.proyecto_api_pokemon.ui.screens.pokemon.CreateAndEditPokemonScreen
+import com.example.proyecto_api_pokemon.ui.screens.pokemon.MyPokemonScreen
 import com.example.proyecto_api_pokemon.ui.screens.profile.ProfileScreen
 import com.example.proyecto_api_pokemon.ui.screens.splash.SplashScreen
 import com.example.proyecto_api_pokemon.ui.screens.trainers.TrainerDetailScreen
@@ -83,13 +83,13 @@ fun PokeTrainerNavigation(container: AppContainer) {
                     )
                 }
                 entry<MyPokemon> {
-                    PokemonListScreen(
+                    MyPokemonScreen(
                         onPokemonClick = { id -> navigator.navigate(PokemonDetail(id)) },
                         onAddClick = { navigator.navigate(CreatePokemon) },
                     )
                 }
                 entry<CreatePokemon> {
-                    PokemonFormScreen(
+                    CreateAndEditPokemonScreen(
                         pokemonId = null,
                         onBack = { navigator.goBack() },
                         onSaved = { id -> navigator.replaceTop(PokemonDetail(id)) },
@@ -104,7 +104,7 @@ fun PokeTrainerNavigation(container: AppContainer) {
                     )
                 }
                 entry<EditPokemon> { key ->
-                    PokemonFormScreen(
+                    CreateAndEditPokemonScreen(
                         pokemonId = key.id,
                         onBack = { navigator.goBack() },
                         onSaved = { navigator.goBack() },
