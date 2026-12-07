@@ -24,7 +24,7 @@ import com.example.proyecto_api_pokemon.ui.screens.pokemon.MyPokemonScreen
 import com.example.proyecto_api_pokemon.ui.screens.profile.ProfileScreen
 import com.example.proyecto_api_pokemon.ui.screens.splash.SplashScreen
 import com.example.proyecto_api_pokemon.ui.screens.trainers.TrainerDetailScreen
-import com.example.proyecto_api_pokemon.ui.screens.trainers.TrainerListScreen
+import com.example.proyecto_api_pokemon.ui.screens.trainers.TrainersScreen
 
 
 @Composable
@@ -111,7 +111,7 @@ fun PokeTrainerNavigation(container: AppContainer) {
                     )
                 }
                 entry<Trainers> {
-                    TrainerListScreen(
+                    TrainersScreen(
                         onTrainerClick = { id -> navigator.navigate(TrainerDetail(id)) }
                     )
                 }
