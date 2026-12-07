@@ -32,3 +32,6 @@ De cada una de esas palabras toma su primera letra (it.first()), la convierte a 
 
 .ifEmpty { "?" }
 Si después de todo el proceso la cadena quedó vacía (porque el nombre venía en blanco ""), devuelve "?" como respaldo para que el círculo nunca se vea vacío.
+
+
+imeAction configura el botón principal de acción en el teclado en pantalla (como "Siguiente", "Buscar", "Enviar" o "Listo") e indica qué acción espera el usuario al pulsarlo
