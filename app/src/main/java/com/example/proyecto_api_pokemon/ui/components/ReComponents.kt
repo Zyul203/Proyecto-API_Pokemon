@@ -75,7 +75,7 @@ fun PokeballGraphic(modifier: Modifier = Modifier, isPlaceholder: Boolean = fals
 fun LevelBadge(level: Int, text1: String? = null, modifier: Modifier = Modifier)
 {
     Surface(modifier = modifier, shape = CircleShape,
-        color = MaterialTheme.colorScheme.onTertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer)
+        color = MaterialTheme.colorScheme.tertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer)
     {
         Text(text = text1 ?: "Nv. $level",
         style = MaterialTheme.typography.labelMedium,
@@ -317,7 +317,7 @@ private fun PreviewPokeballGraphic()
 @Composable
 private fun PreviewLevelBadge()
 {
-        LevelBadge(level = 1)
+        LevelBadge(level = 5)
 }
 
 @Preview(name = "3. PokemonSprite", showBackground = true)
