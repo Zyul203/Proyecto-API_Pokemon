@@ -26,7 +26,7 @@ import com.example.proyecto_api_pokemon.ui.screens.splash.SplashScreen
 import com.example.proyecto_api_pokemon.ui.screens.trainers.TrainerDetailScreen
 import com.example.proyecto_api_pokemon.ui.screens.trainers.TrainersScreen
 
-
+/*
 @Composable
 fun PokeTrainerNavigation(container: AppContainer) {
     val backStack = rememberNavBackStack(Splash)
@@ -132,3 +132,5 @@ fun PokeTrainerNavigation(container: AppContainer) {
         )
     }
 }
+
+ */
