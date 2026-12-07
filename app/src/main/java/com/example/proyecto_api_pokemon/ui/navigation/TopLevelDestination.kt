@@ -1,6 +1,5 @@
 package com.example.proyecto_api_pokemon.ui.navigation
 
-import android.graphics.drawable.Icon
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CatchingPokemon
