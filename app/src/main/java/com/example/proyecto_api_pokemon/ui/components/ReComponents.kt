@@ -48,9 +48,12 @@ import com.example.proyecto_api_pokemon.R
 import com.example.proyecto_api_pokemon.ui.theme.PokemonTheme
 import androidx.compose.runtime.*
 import androidx.compose.material3.*
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.Dp
 
 
 val POKEMON_REGION = listOf("Kanto", "Johto", "Hoenn", "Sinnoh", "Unova", "Kalos", "Alola", "Galar")
@@ -260,7 +263,40 @@ fun ConfirmDialog(titulo: String, mensaje: String, confirmarLabel: String,
     )
 }
 
+@Composable
+fun TrainerAvatar(nombre: String, tamano: Dp = 44.dp,
+    colorContenedor: Color = MaterialTheme.colorScheme.secondaryContainer,
+    colorContenido: Color = MaterialTheme.colorScheme.onSecondaryContainer,
+    modifier: Modifier = Modifier)
+{
+    val iniciales = nombre
+        .trim()
+        .split("\\s+".toRegex())
+        .filter { it.isNotEmpty() }
+        .take(2)
+        .joinToString("") { it.first().uppercase() }
+        .ifEmpty { "?" }
 
+    Surface(
+        modifier = modifier.size(tamano),
+        shape = CircleShape,
+        color = colorContenedor,
+        contentColor = colorContenido,
+    ) {
+        Box(contentAlignment = Alignment.Center)
+        {
+            Text(
+                text = iniciales,
+                style = if (tamano >= 64.dp) {
+                    MaterialTheme.typography.headlineSmall
+                } else {
+                    MaterialTheme.typography.titleMedium
+                },
+                fontWeight = FontWeight.Bold,
+            )
+        }
+    }
+}
 
 
 //PREVIEWS -----------------------------------------------------------------------------------------
@@ -365,6 +401,22 @@ private fun PreviewConfirmDialog()
                 confirmarLabel = "Liberar",
                 onConfirmar = {},
                 onDescartar = {}
+            )
+        }
+    }
+}
+
+@Preview(name = "TrainerAvatar", showBackground = true)
+@Composable
+private fun PreviewTrainerAvatar()
+{
+    PokemonTheme {
+        Box(modifier = Modifier.padding(16.dp))
+        {
+            TrainerAvatar(
+                nombre = "Ash Ketchump",
+                colorContenedor = MaterialTheme.colorScheme.primary,
+                colorContenido = MaterialTheme.colorScheme.onPrimary,
             )
         }
     }
