@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
@@ -52,6 +53,7 @@ import androidx.compose.runtime.*
 import androidx.compose.material3.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -225,6 +227,34 @@ fun EmailField(value: String,
         ), modifier = modifier.fillMaxWidth()
     )
 }
+
+@Composable
+fun NameField(
+    value: String, onValueChange: (String) -> Unit, label: String = "Nombre",
+    errorText: String? = null, helperText: String? = null, imeAction: ImeAction = ImeAction.Next,
+    onImeAction: () -> Unit = {}, modifier: Modifier = Modifier
+)
+{
+    OutlinedTextField(value = value, onValueChange = onValueChange, label = {Text(text = label)},
+    leadingIcon = {
+        Icon(imageVector = Icons.Default.Person, contentDescription = null)
+    },
+        isError = errorText !=null,
+        supportingText = {
+            val text = errorText ?: helperText
+            if (text!= null) Text(text = text)
+        },
+
+        singleLine = true,
+        shape = RoundedCornerShape(4.dp),
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, keyboardType = KeyboardType.Text, imeAction = imeAction),
+        keyboardActions = KeyboardActions(onDone = {onImeAction()}, onNext = {onImeAction()}
+        ), modifier = modifier.fillMaxWidth()
+    )
+}
+
+
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -513,6 +543,20 @@ private fun LoginButtonPreview()
         Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp))
         {
             RedButton(onClick = {}, isLoading = false, text = "Iniciar")
+        }
+    }
+}
+
+@Preview(name = "NameField",showBackground = true)
+@Composable
+private fun NameFieldPreview() {
+    PokemonTheme {
+        Column(modifier = Modifier.padding(16.dp),
+        ) {
+            NameField(
+                value = "Misty",
+                onValueChange = {}
+            )
         }
     }
 }
