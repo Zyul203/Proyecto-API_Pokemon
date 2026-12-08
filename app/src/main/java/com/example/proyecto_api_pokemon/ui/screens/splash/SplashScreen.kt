@@ -54,8 +54,6 @@ fun SplashScreen(
     )
 }
 
-
-
 @Composable
 private fun SplashContent(
     state: UiState<Boolean>,
@@ -88,7 +86,8 @@ private fun SplashContent(
         ) {
             Spacer(modifier = Modifier.weight(1f))
 
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally)
+            {
                 Surface(
                     modifier = Modifier.size(132.dp),
                     shape = CircleShape,
