@@ -28,18 +28,19 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.proyecto_api_pokemon.R
+import com.example.proyecto_api_pokemon.ui.components.EmailField
+import com.example.proyecto_api_pokemon.ui.components.PasswordField
+import com.example.proyecto_api_pokemon.ui.components.PokeballGraphic
+import com.example.proyecto_api_pokemon.ui.components.RedButton
 import com.example.proyecto_api_pokemon.ui.theme.PokemonTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
-fun LoginScreen(
-    onLoginSuccess: () -> Unit = {},
-    onRegisterClick: () -> Unit = {}
-) {
+fun LoginScreen(onLoginSuccess: () -> Unit = {}, onRegisterClick: () -> Unit = {})
+{
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var passwordVisible by remember { mutableStateOf(false) }
 
     var emailError by remember { mutableStateOf<String?>(null) }
     var passwordError by remember { mutableStateOf<String?>(null) }
@@ -91,11 +92,7 @@ fun LoginScreen(
                     color = Color.White,
                     modifier = Modifier.size(80.dp),
                 ) {
-                    Image(
-                        modifier = Modifier.padding(15.dp).size(50.dp),
-                        painter = painterResource(R.drawable.ic_pokeball_color),
-                        contentDescription = "ultraball",
-                    )
+                    PokeballGraphic(modifier = Modifier.padding(15.dp).size(50.dp), isPlaceholder = false)
                 }
                 Spacer(Modifier.height(16.dp))
                 Text(
@@ -117,7 +114,7 @@ fun LoginScreen(
                 .fillMaxSize()
                 .imePadding()
                 .verticalScroll(rememberScrollState())
-                .padding(top = 232.dp, start = 20.dp, end = 20.dp),
+                .padding(top = 230.dp, start = 20.dp, end = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             ElevatedCard(
@@ -133,45 +130,19 @@ fun LoginScreen(
                         .fillMaxWidth()
                         .padding(20.dp)
                 ) {
-                    OutlinedTextField(
-                        value = email,
-                        onValueChange = { email = it },
-                        label = { Text("Email") },
-                        leadingIcon = {
-                            Icon(
-                                Icons.Default.Email,
-                                contentDescription = null
-                            )
-                        },
-                        singleLine = true,
-                        isError = emailError != null,
-                        supportingText = { emailError?.let { Text(it) } },
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Email,
-                            imeAction = ImeAction.Next
-                        ),
-                        modifier = Modifier.fillMaxWidth()
+                    EmailField(value = email, onValueChange =
+                        {email = it
+                        emailError = null},
+                        errorText = emailError, imeAction = ImeAction.Next
                     )
+
                     Spacer(Modifier.padding(top = 15.dp))
-                    OutlinedTextField(
-                        value = password,
-                        onValueChange = { password = it },
-                        label = { Text("Contraseña") },
-                        leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
-                        trailingIcon = {
-                            val icon =
-                                if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff
-                            IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                                Icon(icon, contentDescription = "Mostrar contraseña")
-                            }
-                        },
-                        visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                        singleLine = true,
-                        isError = passwordError != null,
-                        supportingText = { passwordError?.let { Text(it) } },
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                        keyboardActions = KeyboardActions(onDone = { iniciarSesion() }),
-                        modifier = Modifier.fillMaxWidth()
+
+                    PasswordField(value = password, onValueChange = {
+                        password = it
+                        passwordError = null
+                    },
+                        errorText = passwordError, imeAction = ImeAction.Done, onImeAction = {iniciarSesion()}
                     )
 
                     errorMessage?.let { mensaje ->
@@ -184,35 +155,9 @@ fun LoginScreen(
                     }
 
                     Spacer(modifier = Modifier.height(20.dp))
-                    Button(
-                        onClick = { iniciarSesion() },
-                        enabled = !isLoading,
-                        modifier = Modifier
 
-                            .fillMaxWidth()
-                            .height(56.dp),
-                        shape = RoundedCornerShape(28.dp),
-                        colors = ButtonColors
-                            (
-                            containerColor = Color.Red,
-                            contentColor = Color.Red,
-                            disabledContainerColor = Color.Red,
-                            disabledContentColor = Color.Cyan
-                        )
-                    ) {
-                        if (isLoading) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(20.dp),
-                                strokeWidth = 2.dp,
-                                color = Color.White
-                            )
-                        } else {
-                            Text(
-                                "Iniciar Sesion",
-                                color = Color.White
-                            )
-                        }
-                    }
+                    RedButton(onClick = {iniciarSesion()},
+                        isLoading = isLoading, text = "Iniciar Sesion")
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
