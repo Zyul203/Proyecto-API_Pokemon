@@ -18,7 +18,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Lock
@@ -549,12 +548,13 @@ private fun LoginButtonPreview()
 
 @Preview(name = "NameField",showBackground = true)
 @Composable
-private fun NameFieldPreview() {
+private fun NameFieldPreview()
+{
     PokemonTheme {
         Column(modifier = Modifier.padding(16.dp),
         ) {
             NameField(
-                value = "Misty",
+                value = "Ash",
                 onValueChange = {}
             )
         }

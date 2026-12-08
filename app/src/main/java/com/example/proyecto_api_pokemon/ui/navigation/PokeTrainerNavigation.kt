@@ -16,6 +16,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.example.proyecto_api_pokemon.di.AppContainer
+import com.example.proyecto_api_pokemon.ui.components.PokeTrainerNavigationBar
 import com.example.proyecto_api_pokemon.ui.screens.auth.LoginScreen
 import com.example.proyecto_api_pokemon.ui.screens.auth.RegisterScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.PokemonDetailScreen
@@ -26,7 +27,7 @@ import com.example.proyecto_api_pokemon.ui.screens.splash.SplashScreen
 import com.example.proyecto_api_pokemon.ui.screens.trainers.TrainerDetailScreen
 import com.example.proyecto_api_pokemon.ui.screens.trainers.TrainersScreen
 
-/*
+
 @Composable
 fun PokeTrainerNavigation(container: AppContainer) {
     val backStack = rememberNavBackStack(Splash)
@@ -79,15 +80,16 @@ fun PokeTrainerNavigation(container: AppContainer) {
                 entry<Register> {
                     RegisterScreen(
                         onBack = { navigator.goBack() },
-                        onRegistered = { navigator.replaceAll(MyPokemon) },
-                    )
+                        onRegistered = { navigator.navigate(MyPokemon) },
+                        onLogin = { navigator.navigate(Login) },
+                        )
                 }
+
                 entry<MyPokemon> {
-                    MyPokemonScreen(
-                        onPokemonClick = { id -> navigator.navigate(PokemonDetail(id)) },
-                        onAddClick = { navigator.navigate(CreatePokemon) },
-                    )
+                        androidx.compose.material3.Text("Pantalla (Temporal)")
+
                 }
+                /*
                 entry<CreatePokemon> {
                     CreateAndEditPokemonScreen(
                         pokemonId = null,
@@ -128,9 +130,8 @@ fun PokeTrainerNavigation(container: AppContainer) {
                         onSessionClosed = { navigator.replaceAll(Login) }
                     )
                 }
+                */
             },
         )
     }
 }
-
- */

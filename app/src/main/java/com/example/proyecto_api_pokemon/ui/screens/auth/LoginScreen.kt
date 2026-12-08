@@ -24,7 +24,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
-fun LoginScreen(onLoginSuccess: () -> Unit = {}, onRegisterClick: () -> Unit = {})
+fun LoginScreen(onLoggedIn: () -> Unit = {}, onRegisterClick: () -> Unit = {})
 {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -51,7 +51,7 @@ fun LoginScreen(onLoginSuccess: () -> Unit = {}, onRegisterClick: () -> Unit = {
             isLoading = true
             delay(1500)
             isLoading = false
-            onLoginSuccess()
+            onLoggedIn()
         }
     }
 
