@@ -210,12 +210,6 @@ fun EmailField(value: String,
 {
     OutlinedTextField(value = value, onValueChange = onValueChange, label = {Text(text = label)},
         leadingIcon = { Icon(imageVector = Icons.Default.Email, contentDescription = null) },
-        trailingIcon = if (errorText != null)
-        {
-            {
-                Icon(imageVector = Icons.Default.Error, contentDescription = "Error", tint = MaterialTheme.colorScheme.error)
-            }
-        } else null,
         isError = errorText != null,
         supportingText = {
             val text = errorText ?: helperText

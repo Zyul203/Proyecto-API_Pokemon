@@ -283,7 +283,6 @@ fun RegisterScreen(modifier: Modifier) {
                     fontSize = 17.sp,
                     color = Color.Red
                 )
-
             }
         }
     }
