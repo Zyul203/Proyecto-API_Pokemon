@@ -17,6 +17,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Lock
@@ -196,6 +198,40 @@ fun PasswordField(value: String, onValueChange: (String) -> Unit, label: String 
         )
 }
 
+@Composable
+fun EmailField(value: String,
+               onValueChange: (String) -> Unit,
+               label: String = "Email",
+               errorText: String? = null,
+               helperText: String? = null,
+               imeAction: ImeAction = ImeAction.Next,
+               onImeAction: () -> Unit = {},
+               modifier: Modifier = Modifier)
+{
+    OutlinedTextField(value = value, onValueChange = onValueChange, label = {Text(text = label)},
+        leadingIcon = { Icon(imageVector = Icons.Default.Email, contentDescription = null) },
+        trailingIcon = if (errorText != null)
+        {
+            {
+                Icon(imageVector = Icons.Default.Error, contentDescription = "Error", tint = MaterialTheme.colorScheme.error)
+            }
+        } else null,
+        isError = errorText != null,
+        supportingText = {
+            val text = errorText ?: helperText
+            if (text!= null) Text(text = text)
+        },
+
+        singleLine = true,
+        shape = RoundedCornerShape(4.dp),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = imeAction),
+        keyboardActions = KeyboardActions(
+            onDone = {onImeAction()},
+            onNext = {onImeAction()}
+        ), modifier = modifier.fillMaxWidth()
+    )
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegionDropdown(regionSeleccionada: String, onRegionSeleccionada: (String) -> Unit, modifier : Modifier = Modifier) {
@@ -300,7 +336,7 @@ fun TrainerAvatar(nombre: String, tamano: Dp = 44.dp,
 
 
 //PREVIEWS -----------------------------------------------------------------------------------------
-@Preview(name = "1. PokeballGraphic", showBackground = true)
+@Preview(name = "PokeballGraphic", showBackground = true)
 @Composable
 private fun PreviewPokeballGraphic()
 {
@@ -313,14 +349,14 @@ private fun PreviewPokeballGraphic()
     }
 }
 
-@Preview(name = "2. LevelBadge", showBackground = true)
+@Preview(name = "LevelBadge", showBackground = true)
 @Composable
 private fun PreviewLevelBadge()
 {
         LevelBadge(level = 5)
 }
 
-@Preview(name = "3. PokemonSprite", showBackground = true)
+@Preview(name = "PokemonSprite", showBackground = true)
 @Composable
 private fun PreviewPokemonSprite() {
     Box(modifier = Modifier.padding(16.dp)) {
@@ -332,7 +368,7 @@ private fun PreviewPokemonSprite() {
     }
 }
 
-@Preview(name = "4.LoadingView", showBackground = true, heightDp = 300)
+@Preview(name = "LoadingView", showBackground = true, heightDp = 300)
 @Composable
 private fun PreviewLoadingView()
 {
@@ -341,7 +377,7 @@ private fun PreviewLoadingView()
     }
 }
 
-@Preview(name = "5. ErrorView", showBackground = true, heightDp = 300)
+@Preview(name = "ErrorView", showBackground = true, heightDp = 300)
 @Composable
 private fun PreviewErrorView()
 {
@@ -350,7 +386,7 @@ private fun PreviewErrorView()
     }
 }
 
-@Preview(name = "6.EmptyView", showBackground = true, heightDp = 300)
+@Preview(name = "EmptyView", showBackground = true, heightDp = 300)
 @Composable
 private fun PreviewEmptyView()
 {
@@ -359,7 +395,7 @@ private fun PreviewEmptyView()
     }
 }
 
-@Preview(name = "7. PasswordField ", showBackground = true)
+@Preview(name = "PasswordField ", showBackground = true)
 @Composable
 private fun PreviewPasswordField()
 {
@@ -374,7 +410,7 @@ private fun PreviewPasswordField()
     }
 }
 
-@Preview(name = "8. RegionDropdown", showBackground = true)
+@Preview(name = "RegionDropdown", showBackground = true)
 @Composable
 private fun PreviewRegionDropdown()
 {
@@ -386,7 +422,7 @@ private fun PreviewRegionDropdown()
     }
 }
 
-@Preview(name = "9. ConfirmDialog", showBackground = true, widthDp = 360, heightDp = 360)
+@Preview(name = "ConfirmDialog", showBackground = true, widthDp = 360, heightDp = 360)
 @Composable
 private fun PreviewConfirmDialog()
 {
@@ -418,6 +454,19 @@ private fun PreviewTrainerAvatar()
                 colorContenedor = MaterialTheme.colorScheme.primary,
                 colorContenido = MaterialTheme.colorScheme.onPrimary,
             )
+        }
+    }
+}
+
+
+@Preview(name = "Email", showBackground = true)
+@Composable
+fun EmailFieldPreview()
+{
+    PokemonTheme {
+        Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp))
+        {
+            EmailField(value = "ash@gmail.com", onValueChange = {})
         }
     }
 }

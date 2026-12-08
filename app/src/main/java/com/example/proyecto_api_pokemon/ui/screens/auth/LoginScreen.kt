@@ -25,8 +25,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.proyecto_api_pokemon.R
+import com.example.proyecto_api_pokemon.ui.theme.PokemonTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -227,5 +229,15 @@ fun LoginScreen(
                 )
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun PreviewLoginScreen()
+{
+    PokemonTheme {
+
+        LoginScreen()
     }
 }
