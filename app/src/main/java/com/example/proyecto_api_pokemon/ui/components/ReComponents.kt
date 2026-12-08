@@ -115,7 +115,6 @@ fun PokemonSprite(spriteUrl: String?, contentDescription: String?, modifier: Mod
     }
 }
 
-
 @Composable
 fun LoadingView(modifier: Modifier = Modifier)
 {

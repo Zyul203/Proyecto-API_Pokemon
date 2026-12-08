@@ -1,4 +1,4 @@
-package Screen_Miequipo.Componentes
+package com.example.proyecto_api_pokemon.ui.screens.pokemon.Componentes
 
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.Pokemon
 import androidx.compose.foundation.background

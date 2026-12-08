@@ -33,6 +33,7 @@ import com.example.proyecto_api_pokemon.ui.UiState
 import com.example.proyecto_api_pokemon.ui.components.PokeballGraphic
 import com.example.proyecto_api_pokemon.ui.theme.PokemonTheme
 
+
 @Composable
 fun SplashScreen(
     modifier: Modifier = Modifier,
@@ -148,7 +149,7 @@ private fun SplashContent(
 
 @Preview(showBackground = true)
 @Composable
-fun prueba() {
+private fun prueba() {
     PokemonTheme {
         SplashScreen(modifier = Modifier)
     }

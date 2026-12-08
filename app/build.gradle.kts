@@ -16,6 +16,8 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "BASE_URL", "\"https://pokeapi.uttics.com/api/\"") //Se añadio
+
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

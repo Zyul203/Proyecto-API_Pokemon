@@ -1,4 +1,4 @@
-package Screen_Miequipo.Componentes
+package com.example.proyecto_api_pokemon.ui.screens.pokemon.Componentes
 
 import androidx.compose.ui.graphics.Color
 

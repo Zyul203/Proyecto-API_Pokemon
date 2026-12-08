@@ -86,7 +86,7 @@ fun PokeTrainerNavigation(container: AppContainer) {
                 }
 
                 entry<MyPokemon> {
-                        androidx.compose.material3.Text("Pantalla (Temporal)")
+                    MyPokemonScreen()
 
                 }
                 /*

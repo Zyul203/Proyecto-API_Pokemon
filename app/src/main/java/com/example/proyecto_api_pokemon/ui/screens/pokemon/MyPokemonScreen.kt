@@ -1,6 +1,6 @@
 package com.example.proyecto_api_pokemon.ui.screens.pokemon
 
-import Screen_Miequipo.Componentes.TarjetaConSwipe
+import com.example.proyecto_api_pokemon.ui.screens.pokemon.Componentes.TarjetaConSwipe
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -34,10 +34,9 @@ data class Pokemon(
     val types: List<String>
 )
 
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MiPokemonScreen(
+fun MyPokemonScreen(
     onPokemonClick: (Int) -> Unit = {},
     onCapturar: () -> Unit = {}
 ) {
@@ -193,26 +192,6 @@ fun MiPokemonScreen(
             )
         }
 
-        NavigationBar {
-            NavigationBarItem(
-                selected = pestanaActual == 0,
-                onClick = { pestanaActual = 0 },
-                icon = { Icon(Icons.Default.Home, contentDescription = "Mi equipo") },
-                label = { Text("Mi equipo") }
-            )
-            NavigationBarItem(
-                selected = pestanaActual == 1,
-                onClick = { pestanaActual = 1 },
-                icon = { Icon(Icons.Default.Star, contentDescription = "Entrenadores") },
-                label = { Text("Entrenadores") }
-            )
-            NavigationBarItem(
-                selected = pestanaActual == 2,
-                onClick = { pestanaActual = 2 },
-                icon = { Icon(Icons.Default.Person, contentDescription = "Perfil") },
-                label = { Text("Perfil") }
-            )
-        }
     }
 
 
@@ -251,6 +230,6 @@ fun MiPokemonScreen(
 @Preview(showBackground = true)
 @Composable
 fun MiEquipoPreview() {
-    MiPokemonScreen()
+    MyPokemonScreen()
 }
 
