@@ -304,7 +304,7 @@ fun RedButton(
     onClick: () -> Unit,
     isLoading: Boolean,
     modifier: Modifier = Modifier,
-    text: String = "Iniciar sesión",
+    text: String? = null,
     enabled: Boolean = true
 ) {
     Button(
@@ -328,10 +328,12 @@ fun RedButton(
                 color = MaterialTheme.colorScheme.onPrimary
             )
         } else {
-            Text(
-                text = text,
-                style = MaterialTheme.typography.labelLarge
-            )
+            if (text != null) {
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
         }
     }
 }
@@ -509,22 +511,14 @@ private fun EmailFieldPreview()
     }
 }
 
-@Preview(showBackground = true)
+@Preview(name = "Boton",showBackground = true)
 @Composable
 private fun LoginButtonPreview()
 {
     PokemonTheme {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            // Estado normal
-            RedButton(
-                onClick = {},
-                isLoading = false
-            )
+        Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp))
+        {
+            RedButton(onClick = {}, isLoading = false, text = "Iniciar")
         }
     }
 }
