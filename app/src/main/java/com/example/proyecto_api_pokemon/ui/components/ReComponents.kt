@@ -300,6 +300,44 @@ fun ConfirmDialog(titulo: String, mensaje: String, confirmarLabel: String,
 }
 
 @Composable
+fun RedButton(
+    onClick: () -> Unit,
+    isLoading: Boolean,
+    modifier: Modifier = Modifier,
+    text: String = "Iniciar sesión",
+    enabled: Boolean = true
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled && !isLoading,
+        modifier = modifier
+            .fillMaxWidth()
+            .height(56.dp),
+        shape = CircleShape,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+            disabledContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
+            disabledContentColor = MaterialTheme.colorScheme.onPrimary
+        )
+    ) {
+        if (isLoading) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(20.dp),
+                strokeWidth = 2.dp,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+        } else {
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelLarge
+            )
+        }
+    }
+}
+
+
+@Composable
 fun TrainerAvatar(nombre: String, tamano: Dp = 44.dp,
     colorContenedor: Color = MaterialTheme.colorScheme.secondaryContainer,
     colorContenido: Color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -461,12 +499,32 @@ private fun PreviewTrainerAvatar()
 
 @Preview(name = "Email", showBackground = true)
 @Composable
-fun EmailFieldPreview()
+private fun EmailFieldPreview()
 {
     PokemonTheme {
         Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp))
         {
             EmailField(value = "ash@gmail.com", onValueChange = {})
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun LoginButtonPreview()
+{
+    PokemonTheme {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // Estado normal
+            RedButton(
+                onClick = {},
+                isLoading = false
+            )
         }
     }
 }
