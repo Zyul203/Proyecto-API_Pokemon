@@ -18,6 +18,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.proyecto_api_pokemon.ui.components.Botonguardar
 import com.example.proyecto_api_pokemon.ui.components.ConfirmDialog
@@ -141,3 +142,10 @@ fun CreateAndEditPokemonScreen() {
 }
 
 
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun CreateAndEditPokemonScreenPreview() {
+    MaterialTheme {
+        CreateAndEditPokemonScreen()
+    }
+}
