@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -34,8 +35,6 @@ import com.example.proyecto_api_pokemon.ui.theme.PokemonTheme
 @Composable
 fun CardPokemon(pokemon: PokemonDto, onClick: () -> Unit, modifier: Modifier = Modifier)
 {
-    val primerTipoColor = getPokemonTypeColor(pokemon.tipos.firstOrNull().orEmpty()).color
-
     ElevatedCard(onClick = onClick, shape = RoundedCornerShape(12.dp), modifier = modifier.fillMaxWidth())
     {
         Row(
@@ -46,7 +45,7 @@ fun CardPokemon(pokemon: PokemonDto, onClick: () -> Unit, modifier: Modifier = M
             Surface(
                 modifier = Modifier.size(72.dp),
                 shape = RoundedCornerShape(12.dp),
-                color = primerTipoColor.copy(alpha = 0.20f),
+                color = Color.White,
             ) {
                 PokemonSprite(
                     spriteUrl = pokemon.spriteUrl,
