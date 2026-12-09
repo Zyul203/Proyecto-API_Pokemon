@@ -169,8 +169,7 @@ fun EmptyView(mensaje: String, textoBoton: String? = "Capturar pokemon", onActio
 
 @Composable
 fun PasswordField(value: String, onValueChange: (String) -> Unit, label: String = "Contraseña",
-                  errorText: String? = null, helperText: String? = null,
-                  imeAction: ImeAction = ImeAction.Done, onImeAction: () -> Unit = {}, modifier: Modifier = Modifier
+                  errorText: String? = null, helperText: String? = null, modifier: Modifier = Modifier
 )
 {
     var visible by remember {mutableStateOf(false)}
@@ -191,10 +190,7 @@ fun PasswordField(value: String, onValueChange: (String) -> Unit, label: String 
         },
         singleLine = true,
         shape = RoundedCornerShape(4.dp),
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = imeAction),
-        keyboardActions = KeyboardActions(
-            onDone = {onImeAction()},
-            onNext = {onImeAction()}), modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
         )
 }
 
@@ -204,8 +200,6 @@ fun EmailField(value: String,
                label: String = "Email",
                errorText: String? = null,
                helperText: String? = null,
-               imeAction: ImeAction = ImeAction.Next,
-               onImeAction: () -> Unit = {},
                modifier: Modifier = Modifier)
 {
     OutlinedTextField(value = value, onValueChange = onValueChange, label = {Text(text = label)},
@@ -217,20 +211,14 @@ fun EmailField(value: String,
         },
 
         singleLine = true,
-        shape = RoundedCornerShape(4.dp),
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = imeAction),
-        keyboardActions = KeyboardActions(
-            onDone = {onImeAction()},
-            onNext = {onImeAction()}
-        ), modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
     )
 }
 
 @Composable
 fun NameField(
     value: String, onValueChange: (String) -> Unit, label: String = "Nombre",
-    errorText: String? = null, helperText: String? = null, imeAction: ImeAction = ImeAction.Next,
-    onImeAction: () -> Unit = {}, modifier: Modifier = Modifier
+    errorText: String? = null, helperText: String? = null, modifier: Modifier = Modifier
 )
 {
     OutlinedTextField(value = value, onValueChange = onValueChange, label = {Text(text = label)},
@@ -245,9 +233,8 @@ fun NameField(
 
         singleLine = true,
         shape = RoundedCornerShape(4.dp),
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, keyboardType = KeyboardType.Text, imeAction = imeAction),
-        keyboardActions = KeyboardActions(onDone = {onImeAction()}, onNext = {onImeAction()}
-        ), modifier = modifier.fillMaxWidth()
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, keyboardType = KeyboardType.Text),
+        modifier = modifier.fillMaxWidth()
     )
 }
 

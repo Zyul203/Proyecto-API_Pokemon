@@ -97,17 +97,13 @@ fun RegisterScreen(onBack: () -> Unit = {}, onRegistered: () -> Unit = {}, onLog
             NameField(
                 value = name,
                 onValueChange = { name = it },
-                label = "Nombre",
-                imeAction = ImeAction.Next,
-                onImeAction = { focusManager.moveFocus(FocusDirection.Down) }
+                label = "Nombre"
             )
 
             EmailField(
                 value = email,
                 onValueChange = { email = it },
                 label = "Email",
-                imeAction = ImeAction.Next,
-                onImeAction = { focusManager.moveFocus(FocusDirection.Down) }
             )
 
             RegionDropdown(
@@ -120,18 +116,12 @@ fun RegisterScreen(onBack: () -> Unit = {}, onRegistered: () -> Unit = {}, onLog
                 onValueChange = { password = it },
                 label = "Contraseña",
                 helperText = "Mínimo 8 caracteres",
-                imeAction = ImeAction.Next,
-                onImeAction = { focusManager.moveFocus(FocusDirection.Down) }
             )
 
             PasswordField(
                 value = passwordConfirmation,
                 onValueChange = { passwordConfirmation = it },
                 label = "Confirmar contraseña",
-                imeAction = ImeAction.Done,
-                onImeAction = {
-                    focusManager.clearFocus()
-                }
             )
 
             Spacer(modifier = Modifier.height(8.dp))

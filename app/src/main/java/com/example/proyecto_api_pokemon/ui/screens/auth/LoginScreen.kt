@@ -3,14 +3,11 @@ package com.example.proyecto_api_pokemon.ui.screens.auth
 import android.util.Patterns
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
@@ -22,6 +19,7 @@ import com.example.proyecto_api_pokemon.ui.components.RedButton
 import com.example.proyecto_api_pokemon.ui.theme.PokemonTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
 
 @Composable
 fun LoginScreen(onLoggedIn: () -> Unit = {}, onRegisterClick: () -> Unit = {})
@@ -55,81 +53,40 @@ fun LoginScreen(onLoggedIn: () -> Unit = {}, onRegisterClick: () -> Unit = {})
         }
     }
 
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-    ) {
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(260.dp),
-            color = Color.Red,
-            shape = RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp)
-        ) {
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .padding(top = 36.dp, bottom = 44.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = Color.White,
-                    modifier = Modifier.size(80.dp),
-                ) {
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+    {
+        Surface(modifier = Modifier.fillMaxWidth().height(260.dp), color = MaterialTheme.colorScheme.primary)
+        {
+            Column(Modifier.fillMaxSize().padding(top = 36.dp, bottom = 44.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center)
+            {
+                Surface(shape = RoundedCornerShape(50), modifier = Modifier.size(80.dp))
+                {
                     PokeballGraphic(modifier = Modifier.padding(15.dp).size(50.dp), isPlaceholder = false)
                 }
+
                 Spacer(Modifier.height(16.dp))
-                Text(
-                    text = "¡Bienvenido, entrenador!",
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
-                )
+                Text(text = "¡Bienvenido, entrenador!", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = "Inicia sesión para ver tu equipo",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
-                )
+                Text(text = "Inicia sesión para ver tu equipo", style = MaterialTheme.typography.bodyMedium)
             }
         }
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .imePadding()
-                .verticalScroll(rememberScrollState())
-                .padding(top = 230.dp, start = 20.dp, end = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            ElevatedCard(
-                Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp),
-                colors = CardDefaults.elevatedCardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(20.dp)
-                ) {
+        Column(modifier = Modifier.fillMaxSize().padding(top = 230.dp, start = 20.dp, end = 20.dp), horizontalAlignment = Alignment.CenterHorizontally)
+        {
+            ElevatedCard(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp))
+            {
+                Column(modifier = Modifier.fillMaxWidth().padding(20.dp))
+                {
                     EmailField(value = email, onValueChange =
                         {email = it
                         emailError = null},
-                        errorText = emailError, imeAction = ImeAction.Next
+                        errorText = emailError
                     )
-
-                    Spacer(Modifier.padding(top = 15.dp))
 
                     PasswordField(value = password, onValueChange = {
                         password = it
                         passwordError = null
                     },
-                        errorText = passwordError, imeAction = ImeAction.Done, onImeAction = {iniciarSesion()}
+                        errorText = passwordError
                     )
 
                     errorMessage?.let { mensaje ->
@@ -147,18 +104,12 @@ fun LoginScreen(onLoggedIn: () -> Unit = {}, onRegisterClick: () -> Unit = {})
                         isLoading = isLoading, text = "Iniciar Sesion")
                 }
             }
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(15.dp))
 
-            TextButton(onClick = onRegisterClick) {
-                Text(
-                    text = "¿No tienes cuenta? ",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = "Regístrate",
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Bold
-                )
+            TextButton(onClick = onRegisterClick)
+            {
+                Text(text = "¿No tienes cuenta? ", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "Regístrate", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             }
         }
     }
