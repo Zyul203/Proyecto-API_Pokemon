@@ -20,7 +20,7 @@ import com.example.proyecto_api_pokemon.ui.components.PokeTrainerNavigationBar
 import com.example.proyecto_api_pokemon.ui.screens.auth.LoginScreen
 import com.example.proyecto_api_pokemon.ui.screens.auth.RegisterScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.PokemonDetailScreen
-import com.example.proyecto_api_pokemon.ui.screens.pokemon.CreateAndEditPokemonScreen
+import com.example.proyecto_api_pokemon.ui.screens.pokemon.CreatePokemonScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.MyPokemonScreen
 import com.example.proyecto_api_pokemon.ui.screens.profile.ProfileScreen
 import com.example.proyecto_api_pokemon.ui.screens.splash.SplashScreen
@@ -85,17 +85,24 @@ fun PokeTrainerNavigation(container: AppContainer) {
                 }
 
                 entry<MyPokemon> {
-                    MyPokemonScreen()
-
-                }
-                /*
-                entry<CreatePokemon> {
-                    CreateAndEditPokemonScreen(
-                        pokemonId = null,
-                        onBack = { navigator.goBack() },
-                        onSaved = { id -> navigator.replaceTop(PokemonDetail(id)) },
+                    MyPokemonScreen(
+                        onPokemonClick = { id ->
+                        // navigator.navigate(PokemonDetail(id))
+                        },
+                        onCapturar = { navigator.navigate(CreatePokemon) }
                     )
                 }
+
+                entry<CreatePokemon> {
+                    CreatePokemonScreen(
+                        onBack = { navigator.goBack() },
+                        onSaved = { id ->
+                            // navigator.replaceTop(PokemonDetail(id))
+                            navigator.goBack()
+                        },
+                    )
+                }
+                /*
                 entry<PokemonDetail> { key ->
                     PokemonDetailScreen(
                         id = key.id,

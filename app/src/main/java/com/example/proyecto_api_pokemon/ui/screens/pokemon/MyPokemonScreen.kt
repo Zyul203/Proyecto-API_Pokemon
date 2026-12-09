@@ -1,6 +1,5 @@
 package com.example.proyecto_api_pokemon.ui.screens.pokemon
 
-import com.example.proyecto_api_pokemon.ui.screens.pokemon.Componentes.TarjetaConSwipe
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*

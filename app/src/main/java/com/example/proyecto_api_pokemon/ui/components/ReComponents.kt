@@ -307,6 +307,28 @@ fun ConfirmDialog(titulo: String, mensaje: String, confirmarLabel: String,
 }
 
 @Composable
+fun PokemonLevelSlider(nivel: Int, onNivelChange: (Int) -> Unit, modifier: Modifier = Modifier)
+{
+    Column(modifier = modifier.fillMaxWidth())
+    {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth())
+        {
+            Text(text = "Nivel", style = MaterialTheme.typography.titleMedium)
+            LevelBadge(level = nivel)
+        }
+
+        Slider(value = nivel.toFloat(), onValueChange = { onNivelChange(it.toInt()) }, valueRange = 1f..100f, steps = 98)
+
+        Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth())
+        {
+            Text(text = "1")
+            Text(text = "100")
+        }
+    }
+}
+
+
+@Composable
 fun RedButton(
     onClick: () -> Unit,
     isLoading: Boolean,
@@ -540,6 +562,20 @@ private fun NameFieldPreview()
             NameField(
                 value = "Ash",
                 onValueChange = {}
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun PokemonLevelSliderPreview() {
+    PokemonTheme {
+        var nivel by remember { mutableIntStateOf(25) }
+        Surface(modifier = Modifier.padding(16.dp)) {
+            PokemonLevelSlider(
+                nivel = nivel,
+                onNivelChange = { nivel = it }
             )
         }
     }
