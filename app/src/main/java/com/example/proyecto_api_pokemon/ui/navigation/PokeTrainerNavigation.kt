@@ -22,10 +22,7 @@ import com.example.proyecto_api_pokemon.ui.screens.auth.RegisterScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.PokemonDetailScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.CreatePokemonScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.MyPokemonScreen
-import com.example.proyecto_api_pokemon.ui.screens.profile.ProfileScreen
 import com.example.proyecto_api_pokemon.ui.screens.splash.SplashScreen
-import com.example.proyecto_api_pokemon.ui.screens.trainers.TrainerDetailScreen
-import com.example.proyecto_api_pokemon.ui.screens.trainers.TrainersScreen
 
 
 @Composable
@@ -87,7 +84,7 @@ fun PokeTrainerNavigation(container: AppContainer) {
                 entry<MyPokemon> {
                     MyPokemonScreen(
                         onPokemonClick = { id ->
-                        // navigator.navigate(PokemonDetail(id))
+                        navigator.navigate(PokemonDetail(id))
                         },
                         onCapturar = { navigator.navigate(CreatePokemon) }
                     )
@@ -97,12 +94,12 @@ fun PokeTrainerNavigation(container: AppContainer) {
                     CreatePokemonScreen(
                         onBack = { navigator.goBack() },
                         onSaved = { id ->
-                            // navigator.replaceTop(PokemonDetail(id))
+                            navigator.replaceTop(PokemonDetail(id))
                             navigator.goBack()
                         },
                     )
                 }
-                /*
+
                 entry<PokemonDetail> { key ->
                     PokemonDetailScreen(
                         id = key.id,
@@ -110,9 +107,9 @@ fun PokeTrainerNavigation(container: AppContainer) {
                         onEdit = { navigator.navigate(EditPokemon(key.id)) },
                         onTrainerClick = { trainerId -> navigator.navigate(TrainerDetail(trainerId)) },
                     )
-                }
+                }/*
                 entry<EditPokemon> { key ->
-                    CreateAndEditPokemonScreen(
+                    EditPokemonScreen(
                         pokemonId = key.id,
                         onBack = { navigator.goBack() },
                         onSaved = { navigator.goBack() },

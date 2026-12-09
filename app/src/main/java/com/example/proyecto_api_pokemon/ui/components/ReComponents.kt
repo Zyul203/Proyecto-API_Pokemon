@@ -2,6 +2,7 @@ package com.example.proyecto_api_pokemon.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +18,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.LocationOn
@@ -327,6 +330,140 @@ fun PokemonLevelSlider(nivel: Int, onNivelChange: (Int) -> Unit, modifier: Modif
     }
 }
 
+@Composable
+fun PokemonLevelCard(
+    nivel: Int,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        ),
+        shape = RoundedCornerShape(16.dp),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Nivel",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(
+                        text = "$nivel",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = " / 100",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            LinearProgressIndicator(
+                progress = { (nivel.coerceIn(1, 100)) / 100f },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(6.dp),
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.primaryContainer
+            )
+        }
+    }
+}
+
+@Composable
+fun PokemonInfoCard(
+    trainerName: String?,
+    region: String?,
+    capturedDate: String?,
+    onTrainerClick: (() -> Unit)? = null,
+    modifier: Modifier = Modifier
+) {
+    OutlinedCard(
+        shape = RoundedCornerShape(16.dp),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            if (!trainerName.isNullOrBlank()) {
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = trainerName,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    },
+                    overlineContent = { Text("Entrenador") },
+                    leadingContent = {
+                        TrainerAvatar(nombre = trainerName, tamano = 40.dp)
+                    },
+                    trailingContent = if (onTrainerClick != null) {
+                        {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                contentDescription = "Ver entrenador"
+                            )
+                        }
+                    } else null,
+                    modifier = if (onTrainerClick != null) {
+                        Modifier.clickable(onClick = onTrainerClick)
+                    } else {
+                        Modifier
+                    }
+                )
+                HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+            }
+
+            ListItem(
+                headlineContent = {
+                    Text(
+                        text = region?.ifBlank { "Desconocida" } ?: "Desconocida",
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                },
+                overlineContent = { Text("Región") },
+                leadingContent = {
+                    Icon(
+                        imageVector = Icons.Default.LocationOn,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            )
+
+            if (!capturedDate.isNullOrBlank()) {
+                HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = capturedDate,
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                    },
+                    overlineContent = { Text("Capturado") },
+                    leadingContent = {
+                        Icon(
+                            imageVector = Icons.Default.DateRange,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                )
+            }
+        }
+    }
+}
 
 @Composable
 fun RedButton(
