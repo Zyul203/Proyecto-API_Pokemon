@@ -189,7 +189,6 @@ fun ProfileScreen(
                         onValueChange = vm::onEmailChange,
                         label = "Email",
                         errorText = state.fieldErrors["email"],
-                        imeAction = ImeAction.Done
                     )
 
                     // Selector de Región
