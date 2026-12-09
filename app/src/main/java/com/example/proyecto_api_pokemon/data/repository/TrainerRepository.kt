@@ -11,7 +11,7 @@ class TrainerRepository(
     private val tokenManager: TokenManager,
 ){
     suspend fun getTrainers(page: Int = 1) = safeApiCall { api.getTrainers(page) }
-    suspend fun getTrainer(id: Int) = safeApiCall { api.getTrainers(id).data }
+    suspend fun getTrainer(id: Int) = safeApiCall { api.getTrainer(id).data }
     suspend fun updateTrainer(id: Int, body: UpdateTrainerRequest) = safeApiCall { api.updateTrainer(id, body).data }
     suspend fun deleteTrainer(id: Int) = safeApiCall { api.deleteTrainer(id) }.also { if (it is ApiResult.Success) tokenManager.clear() }
 }

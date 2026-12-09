@@ -23,7 +23,11 @@ import com.example.proyecto_api_pokemon.ui.screens.pokemon.PokemonDetailScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.CreatePokemonScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.EditPokemonScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.MyPokemonScreen
+import com.example.proyecto_api_pokemon.ui.screens.profile.ProfileScreen
 import com.example.proyecto_api_pokemon.ui.screens.splash.SplashScreen
+import com.example.proyecto_api_pokemon.ui.screens.trainers.TrainerDetailScreen
+import com.example.proyecto_api_pokemon.ui.screens.trainers.TrainersScreen
+
 
 
 @Composable
@@ -114,7 +118,7 @@ fun PokeTrainerNavigation(container: AppContainer) {
                         id = key.id,
                         onBack = { navigator.goBack() },
                     )
-                }/*
+                }
                 entry<Trainers> {
                     TrainersScreen(
                         onTrainerClick = { id -> navigator.navigate(TrainerDetail(id)) }
@@ -133,7 +137,6 @@ fun PokeTrainerNavigation(container: AppContainer) {
                         onSessionClosed = { navigator.replaceAll(Login) }
                     )
                 }
-                */
             },
         )
     }
