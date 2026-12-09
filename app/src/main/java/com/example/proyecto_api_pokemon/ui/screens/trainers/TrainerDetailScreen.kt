@@ -125,7 +125,6 @@ private fun TrainerContent(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Cabecera completa (ocupa las 2 columnas)
         item(span = { GridItemSpan(maxLineSpan) }) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -152,7 +151,6 @@ private fun TrainerContent(
                     }
                 )
 
-                // Tarjeta de estadísticas
                 Card(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLow
@@ -199,7 +197,6 @@ private fun TrainerContent(
             }
         }
 
-        // Cuadrícula de Pokémon
         if (equipo.isEmpty()) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 EmptyView(mensaje = "Este entrenador aún no tiene Pokémon")

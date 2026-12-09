@@ -525,7 +525,7 @@ fun EditPokemonLevelCard(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            // Barra de botones unidos: -1 | +1 | +5
+
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 deltas.forEachIndexed { index, delta ->
                     val label = if (delta > 0) "+$delta" else "−${-delta}"
