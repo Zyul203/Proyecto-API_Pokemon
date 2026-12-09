@@ -1,6 +1,5 @@
 package com.example.proyecto_api_pokemon.ui.screens.auth
 
-import android.util.Patterns
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -9,49 +8,25 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.proyecto_api_pokemon.ui.components.EmailField
 import com.example.proyecto_api_pokemon.ui.components.PasswordField
 import com.example.proyecto_api_pokemon.ui.components.PokeballGraphic
 import com.example.proyecto_api_pokemon.ui.components.RedButton
-import com.example.proyecto_api_pokemon.ui.theme.PokemonTheme
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 
 @Composable
-fun LoginScreen(onLoggedIn: () -> Unit = {}, onRegisterClick: () -> Unit = {})
+fun LoginScreen(onLoggedIn: () -> Unit = {}, onRegisterClick: () -> Unit = {}, VM: LoginViewModel = viewModel(factory = LoginViewModel.Factory))
 {
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
+    val state by VM.uiState.collectAsStateWithLifecycle()
 
-    var emailError by remember { mutableStateOf<String?>(null) }
-    var passwordError by remember { mutableStateOf<String?>(null) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
-    var isLoading by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
-
-    fun validar(): Boolean {
-        emailError = if (Patterns.EMAIL_ADDRESS.matcher(email).matches()) null
-        else "Ingresa un email válido"
-        passwordError = if (password.isNotBlank()) null
-        else "Ingresa tu contraseña"
-        return emailError == null && passwordError == null
+    LaunchedEffect(state.isLoggedIn)
+    {
+        if (state.isLoggedIn) onLoggedIn
     }
 
-    fun iniciarSesion() {
-        if (isLoading) return
-        errorMessage = null
-        if (!validar()) return
-        scope.launch {
-            isLoading = true
-            delay(1500)
-            isLoading = false
-            onLoggedIn()
-        }
-    }
 
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
     {
@@ -76,20 +51,19 @@ fun LoginScreen(onLoggedIn: () -> Unit = {}, onRegisterClick: () -> Unit = {})
             {
                 Column(modifier = Modifier.fillMaxWidth().padding(20.dp))
                 {
-                    EmailField(value = email, onValueChange =
-                        {email = it
-                        emailError = null},
-                        errorText = emailError
+                    EmailField(
+                        value = state.email,
+                        onValueChange = VM::onEmailChange,
+                        errorText = state.fieldErrors["email"]
                     )
 
-                    PasswordField(value = password, onValueChange = {
-                        password = it
-                        passwordError = null
-                    },
-                        errorText = passwordError
+                    PasswordField(
+                        value = state.password,
+                        onValueChange = VM::onPasswordChange,
+                        errorText = state.fieldErrors["password"]
                     )
 
-                    errorMessage?.let { mensaje ->
+                    state.errorMessage?.let { mensaje ->
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             text = mensaje,
@@ -100,8 +74,7 @@ fun LoginScreen(onLoggedIn: () -> Unit = {}, onRegisterClick: () -> Unit = {})
 
                     Spacer(modifier = Modifier.height(20.dp))
 
-                    RedButton(onClick = {iniciarSesion()},
-                        isLoading = isLoading, text = "Iniciar Sesion")
+                    RedButton(onClick = VM::login, isLoading = state.isLoading, text = "Iniciar Sesion")
                 }
             }
             Spacer(modifier = Modifier.height(15.dp))
@@ -112,15 +85,5 @@ fun LoginScreen(onLoggedIn: () -> Unit = {}, onRegisterClick: () -> Unit = {})
                 Text(text = "Regístrate", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             }
         }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun PreviewLoginScreen()
-{
-    PokemonTheme {
-
-        LoginScreen()
     }
 }
