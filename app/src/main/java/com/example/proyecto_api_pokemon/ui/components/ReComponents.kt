@@ -466,6 +466,91 @@ fun PokemonInfoCard(
 }
 
 @Composable
+fun EditPokemonLevelCard(
+    nivelOriginal: Int,
+    nivelActual: Int,
+    onNivelChange: (Int) -> Unit,
+    onAddNivel: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val deltas = listOf(-1, 1, 5)
+
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        ),
+        shape = RoundedCornerShape(16.dp),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // Fila superior: "Nivel" + píldora amarilla (ej. "5 → 16" o "5")
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Nivel",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Medium
+                )
+
+                Surface(
+                    shape = CircleShape,
+                    color = Color(0xFFFFE082)
+                ) {
+                    Text(
+                        text = if (nivelActual != nivelOriginal) {
+                            "$nivelOriginal → $nivelActual"
+                        } else {
+                            "$nivelActual"
+                        },
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.Black,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                    )
+                }
+            }
+
+            // Slider (1 a 100)
+            Slider(
+                value = nivelActual.toFloat(),
+                onValueChange = { onNivelChange(it.toInt()) },
+                valueRange = 1f..100f,
+                steps = 98,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            // Barra de botones unidos: -1 | +1 | +5
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                deltas.forEachIndexed { index, delta ->
+                    val label = if (delta > 0) "+$delta" else "−${-delta}"
+                    SegmentedButton(
+                        selected = false,
+                        onClick = { onAddNivel(delta) },
+                        shape = SegmentedButtonDefaults.itemShape(
+                            index = index,
+                            count = deltas.size
+                        ),
+                        icon = {},
+                        label = {
+                            Text(
+                                text = label,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun RedButton(
     onClick: () -> Unit,
     isLoading: Boolean,

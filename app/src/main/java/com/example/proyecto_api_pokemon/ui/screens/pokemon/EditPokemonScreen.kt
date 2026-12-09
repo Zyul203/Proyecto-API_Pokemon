@@ -18,10 +18,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -29,6 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Surface
@@ -50,6 +54,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.proyecto_api_pokemon.ui.components.ConfirmDialog
 import com.example.proyecto_api_pokemon.ui.components.ErrorView
+import com.example.proyecto_api_pokemon.ui.components.LevelBadge
 import com.example.proyecto_api_pokemon.ui.components.LoadingView
 import com.example.proyecto_api_pokemon.ui.components.PokemonLevelCard
 import com.example.proyecto_api_pokemon.ui.components.PokemonLevelSlider
@@ -153,11 +158,6 @@ fun EditPokemonScreen(
                                     .padding(14.dp)
                             )
                         }
-                        Text(
-                            text = "Sprite actual (solo lectura)",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
                     }
 
                     // Campo Nombre
@@ -231,19 +231,12 @@ fun EditPokemonScreen(
                         }
                     }
 
-                    // Tarjeta y controles de Nivel (solo muestra el valor actual del slider)
-                    PokemonLevelCard(nivel = state.nivel)
-
-                    PokemonLevelSlider(
-                        nivel = state.nivel,
-                        onNivelChange = vm::onNivelChange
+                    EditPokemonLevelCard(
+                        nivelOriginal = state.original?.nivel ?: state.nivel,
+                        nivelActual = state.nivel,
+                        onNivelChange = vm::onNivelChange,
+                        onAddNivel = vm::addNivel
                     )
-
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { vm.addNivel(-1) }) { Text("-1") }
-                        OutlinedButton(onClick = { vm.addNivel(1) }) { Text("+1") }
-                        OutlinedButton(onClick = { vm.addNivel(5) }) { Text("+5") }
-                    }
 
                     state.fieldErrors["nivel"]?.let { error ->
                         Text(
@@ -263,7 +256,6 @@ fun EditPokemonScreen(
 
                     Spacer(Modifier.height(8.dp))
 
-                    // RedButton de Recomponents
                     RedButton(
                         onClick = vm::save,
                         isLoading = state.isSaving,
@@ -272,15 +264,6 @@ fun EditPokemonScreen(
                                 state.tipo.isNotBlank(),
                         text = "Guardar cambios"
                     )
-
-                    if (state.hasChanges) {
-                        Text(
-                            text = "${state.changesCount} cambio(s) sin guardar",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.align(Alignment.CenterHorizontally)
-                        )
-                    }
                 }
             }
         }
@@ -297,5 +280,80 @@ fun EditPokemonScreen(
             },
             onDescartar = { mostrarDescartar = false }
         )
+    }
+}
+
+@Composable
+private fun EditPokemonLevelCard(
+    nivelOriginal: Int,
+    nivelActual: Int,
+    onNivelChange: (Int) -> Unit,
+    onAddNivel: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val textoBadge = if (nivelOriginal != nivelActual) {
+        "$nivelOriginal → $nivelActual"
+    } else {
+        "$nivelActual"
+    }
+
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        ),
+        shape = RoundedCornerShape(16.dp),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Nivel",
+                    style = MaterialTheme.typography.titleMedium
+                )
+                LevelBadge(
+                    level = nivelActual,
+                    text1 = textoBadge
+                )
+            }
+
+            Slider(
+                value = nivelActual.toFloat(),
+                onValueChange = { onNivelChange(it.toInt()) },
+                valueRange = 1f..100f,
+                steps = 98,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedButton(
+                    onClick = { onAddNivel(-1) },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("-1")
+                }
+                OutlinedButton(
+                    onClick = { onAddNivel(1) },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("+1")
+                }
+                OutlinedButton(
+                    onClick = { onAddNivel(5) },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("+5")
+                }
+            }
+        }
     }
 }
