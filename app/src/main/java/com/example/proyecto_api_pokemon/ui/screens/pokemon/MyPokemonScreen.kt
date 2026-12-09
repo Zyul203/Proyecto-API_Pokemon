@@ -149,7 +149,7 @@ fun MyPokemonScreen(
 
                     is UiState.Error -> ErrorView(
                         mensaje = s.message,
-                        onRetry = vm::load
+                        onRetry = vm::load //
                     )
 
                     is UiState.Success -> {
