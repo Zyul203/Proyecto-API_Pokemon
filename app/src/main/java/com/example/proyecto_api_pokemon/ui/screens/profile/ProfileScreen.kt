@@ -160,14 +160,9 @@ fun ProfileScreen(
                         }
                     }
 
-                    Text(
-                        text = "Datos del entrenador",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    Text(text = "Datos del entrenador", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
 
-                    // Campo Nombre
+
                     OutlinedTextField(
                         value = state.name,
                         onValueChange = vm::onNameChange,
@@ -183,7 +178,6 @@ fun ProfileScreen(
                         modifier = Modifier.fillMaxWidth()
                     )
 
-                    // Campo Email
                     EmailField(
                         value = state.email,
                         onValueChange = vm::onEmailChange,
@@ -191,28 +185,17 @@ fun ProfileScreen(
                         errorText = state.fieldErrors["email"],
                     )
 
-                    // Selector de Región
-                    RegionDropdown(
-                        regionSeleccionada = state.region,
-                        onRegionSeleccionada = vm::onRegionChange
-                    )
+                    RegionDropdown(regionSeleccionada = state.region, onRegionSeleccionada = vm::onRegionChange)
 
                     state.errorMessage?.let { mensaje ->
-                        Text(
-                            text = mensaje,
-                            color = MaterialTheme.colorScheme.error,
-                            style = MaterialTheme.typography.bodySmall
-                        )
+                        Text(text = mensaje, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                     }
 
-                    // Botón Guardar cambios
                     Button(
                         onClick = vm::save,
                         enabled = state.hasChanges && !state.isSaving,
                         shape = RoundedCornerShape(50),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(52.dp)
+                        modifier = Modifier.fillMaxWidth().height(52.dp)
                     ) {
                         if (state.isSaving) {
                             CircularProgressIndicator(
@@ -224,24 +207,12 @@ fun ProfileScreen(
                         }
                     }
 
-                    // Botón Cerrar sesión
-                    OutlinedButton(
-                        onClick = { confirmarLogout = true },
-                        shape = RoundedCornerShape(50),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(50.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ExitToApp,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(Modifier.width(8.dp))
+                    OutlinedButton(onClick = { confirmarLogout = true }, shape = RoundedCornerShape(50), modifier = Modifier.fillMaxWidth().height(50.dp))
+                    {
                         Text("Cerrar sesión")
                     }
 
-                    // Zona de peligro
+
                     OutlinedCard(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(16.dp),
@@ -250,41 +221,18 @@ fun ProfileScreen(
                             containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.2f)
                         )
                     ) {
-                        Column(
-                            modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    imageVector = Icons.Default.Warning,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.error,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                                Spacer(Modifier.width(8.dp))
-                                Text(
-                                    text = "Zona de peligro",
-                                    color = MaterialTheme.colorScheme.error,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            }
-                            Text(
-                                text = "Se borrarán tu cuenta y todos tus Pokémon.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp))
+                        {
+                            Text(text = "Zona de peligro", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text(text = "Se borrarán tu cuenta y todos tus Pokémon.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
                             TextButton(
                                 onClick = {
                                     textoEliminar = ""
                                     confirmarEliminar = true
                                 }
                             ) {
-                                Text(
-                                    text = "Eliminar mi cuenta",
-                                    color = MaterialTheme.colorScheme.error,
-                                    fontWeight = FontWeight.Bold
-                                )
+                                Text(text = "Eliminar mi cuenta", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
