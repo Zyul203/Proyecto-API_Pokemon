@@ -21,6 +21,7 @@ import com.example.proyecto_api_pokemon.ui.screens.auth.LoginScreen
 import com.example.proyecto_api_pokemon.ui.screens.auth.RegisterScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.PokemonDetailScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.CreatePokemonScreen
+import com.example.proyecto_api_pokemon.ui.screens.pokemon.EditPokemonScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.MyPokemonScreen
 import com.example.proyecto_api_pokemon.ui.screens.splash.SplashScreen
 
@@ -107,14 +108,13 @@ fun PokeTrainerNavigation(container: AppContainer) {
                         onEdit = { navigator.navigate(EditPokemon(key.id)) },
                         onTrainerClick = { trainerId -> navigator.navigate(TrainerDetail(trainerId)) },
                     )
-                }/*
+                }
                 entry<EditPokemon> { key ->
                     EditPokemonScreen(
-                        pokemonId = key.id,
+                        id = key.id,
                         onBack = { navigator.goBack() },
-                        onSaved = { navigator.goBack() },
                     )
-                }
+                }/*
                 entry<Trainers> {
                     TrainersScreen(
                         onTrainerClick = { id -> navigator.navigate(TrainerDetail(id)) }

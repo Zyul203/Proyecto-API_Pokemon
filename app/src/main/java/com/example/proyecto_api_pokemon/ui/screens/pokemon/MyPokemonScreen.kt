@@ -89,9 +89,6 @@ fun MyPokemonScreen(
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
-                IconButton(onClick = vm::refresh, enabled = !estaRefrescando) {
-                    Icon(Icons.Default.Refresh, contentDescription = "Refrescar")
-                }
             }
 
             // Chips de filtro por tipo
