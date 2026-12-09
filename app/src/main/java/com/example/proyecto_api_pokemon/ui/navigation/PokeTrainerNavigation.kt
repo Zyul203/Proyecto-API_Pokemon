@@ -18,7 +18,6 @@ import androidx.navigation3.ui.NavDisplay
 import com.example.proyecto_api_pokemon.di.AppContainer
 import com.example.proyecto_api_pokemon.ui.screens.auth.LoginScreen
 import com.example.proyecto_api_pokemon.ui.screens.auth.RegisterScreen
-import com.example.proyecto_api_pokemon.ui.screens.pokemon.PokemonDetailScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.CreateAndEditPokemonScreen
 import com.example.proyecto_api_pokemon.ui.screens.pokemon.MyPokemonScreen
 import com.example.proyecto_api_pokemon.ui.screens.profile.ProfileScreen
