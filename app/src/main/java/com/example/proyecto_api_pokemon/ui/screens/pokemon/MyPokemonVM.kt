@@ -71,15 +71,6 @@ class PokemonListViewModel(private val repository: PokemonRepository) : ViewMode
         _selectedType.value = tipo
     }
 
-    fun release(pokemon: PokemonDto) {
-        viewModelScope.launch {
-            when (val result = repository.delete(pokemon.id)) {
-                is ApiResult.Success -> _messages.emit("${pokemon.nombre} fue liberado")
-                is ApiResult.Error -> _messages.emit(result.message)
-            }
-        }
-    }
-
     private fun removeLocal(id: Int) = _uiState.update { state ->
         if (state is UiState.Success) {
             UiState.Success(state.data.filterNot { it.id == id })
