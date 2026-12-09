@@ -59,7 +59,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 
 
-val POKEMON_REGION = listOf("Kanto", "Johto", "Hoenn", "Sinnoh", "Unova", "Kalos", "Alola", "Galar")
+val POKEMON_REGION = listOf("Kanto", "Johto", "Hoenn", "Sinnoh", "Unova", "Kalos", "Alola", "Galar", "Paldea")
 
 @Composable
 fun PokeballGraphic(modifier: Modifier = Modifier, isPlaceholder: Boolean = false)
@@ -189,7 +189,6 @@ fun PasswordField(value: String, onValueChange: (String) -> Unit, label: String 
             if (text != null) Text(text = text)
         },
         singleLine = true,
-        shape = RoundedCornerShape(4.dp),
         modifier = modifier.fillMaxWidth()
         )
 }
@@ -232,7 +231,6 @@ fun NameField(
         },
 
         singleLine = true,
-        shape = RoundedCornerShape(4.dp),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, keyboardType = KeyboardType.Text),
         modifier = modifier.fillMaxWidth()
     )

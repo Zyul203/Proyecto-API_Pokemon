@@ -79,7 +79,6 @@ fun PokeTrainerNavigation(container: AppContainer) {
                 }
                 entry<Register> {
                     RegisterScreen(
-                        onBack = { navigator.goBack() },
                         onRegistered = { navigator.navigate(MyPokemon) },
                         onLogin = { navigator.navigate(Login) },
                         )

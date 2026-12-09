@@ -10,10 +10,8 @@ import com.example.proyecto_api_pokemon.data.safeApiCall
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class AuthRepository(
-    private val api: PokeApiService,
-    private val tokenManager: TokenManager,
-) {
+class AuthRepository(private val api: PokeApiService, private val tokenManager: TokenManager)
+{
     val isLoggedIn: Flow<Boolean> = tokenManager.token.map { it != null }
 
     suspend fun login(email: String, password: String): ApiResult<TrainerDto> {

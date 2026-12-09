@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,6 +36,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.proyecto_api_pokemon.ui.components.EmailField
 import com.example.proyecto_api_pokemon.ui.components.NameField
 import com.example.proyecto_api_pokemon.ui.components.POKEMON_REGION
@@ -47,43 +50,18 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RegisterScreen(onBack: () -> Unit = {}, onRegistered: () -> Unit = {}, onLogin:() ->Unit = {})
+fun RegisterScreen(onRegistered: () -> Unit = {}, onLogin:() ->Unit = {}, vm: RegisterViewModel = viewModel(factory = RegisterViewModel.Factory))
 {
-    var name by remember { mutableStateOf("") }
-    var email by remember { mutableStateOf("") }
-    var region by remember { mutableStateOf(POKEMON_REGION.first()) }
-    var password by remember { mutableStateOf("") }
-    var passwordConfirmation by remember { mutableStateOf("") }
-    var isLoading by remember { mutableStateOf(false) }
+    val state by vm.uiState.collectAsStateWithLifecycle()
 
-    val focusManager = LocalFocusManager.current
-    val scope = rememberCoroutineScope()
-
-    fun registrarCuenta() {
-        if (isLoading) return
-        scope.launch {
-            isLoading = true
-            delay(1500)
-            isLoading = false
-            onRegistered()
-        }
+    LaunchedEffect(state.isRegistered)
+    {
+        if (state.isRegistered) onRegistered()
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Crear cuenta") },
-                navigationIcon = {
-                    IconButton(onClick = onBack ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Volver"
-                        )
-                    }
-                }
-            )
-        }
-    ) { paddingValues ->
+
+    Scaffold(topBar = { TopAppBar(title = { Text("Crear cuenta") })
+    }) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -95,40 +73,44 @@ fun RegisterScreen(onBack: () -> Unit = {}, onRegistered: () -> Unit = {}, onLog
         ) {
 
             NameField(
-                value = name,
-                onValueChange = { name = it },
-                label = "Nombre"
+                value = state.name,
+                onValueChange = vm::onNameChange,
+                label = "Nombre",
+                errorText = state.fieldErrors["name"]
             )
 
             EmailField(
-                value = email,
-                onValueChange = { email = it },
+                value = state.email,
+                onValueChange = vm::onEmailChange,
                 label = "Email",
+                errorText = state.fieldErrors["email"]
             )
 
             RegionDropdown(
-                regionSeleccionada = region,
-                onRegionSeleccionada = { region = it }
+                regionSeleccionada = state.region,
+                onRegionSeleccionada = vm::onRegionChange
             )
 
             PasswordField(
-                value = password,
-                onValueChange = { password = it },
+                value = state.password,
+                onValueChange = vm::onPasswordChange,
                 label = "Contraseña",
+                errorText = state.fieldErrors["password"],
                 helperText = "Mínimo 8 caracteres",
             )
 
             PasswordField(
-                value = passwordConfirmation,
-                onValueChange = { passwordConfirmation = it },
+                value = state.passwordConfirmation,
+                onValueChange = vm::onPasswordConfirmationChange,
                 label = "Confirmar contraseña",
+                errorText = state.fieldErrors["password_confirmation"]
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
             RedButton(
-                onClick = { registrarCuenta() },
-                isLoading = isLoading,
+                onClick = vm::register,
+                isLoading = state.isLoading,
                 text = "Crear cuenta"
             )
 
@@ -153,12 +135,3 @@ fun RegisterScreen(onBack: () -> Unit = {}, onRegistered: () -> Unit = {}, onLog
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-private fun PreviewLoginScreen()
-{
-    PokemonTheme {
-
-        RegisterScreen()
-    }
-}

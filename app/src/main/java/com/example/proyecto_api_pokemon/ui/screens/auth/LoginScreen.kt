@@ -18,9 +18,9 @@ import com.example.proyecto_api_pokemon.ui.components.RedButton
 
 
 @Composable
-fun LoginScreen(onLoggedIn: () -> Unit = {}, onRegisterClick: () -> Unit = {}, VM: LoginViewModel = viewModel(factory = LoginViewModel.Factory))
+fun LoginScreen(onLoggedIn: () -> Unit = {}, onRegisterClick: () -> Unit = {}, vm: LoginViewModel = viewModel(factory = LoginViewModel.Factory))
 {
-    val state by VM.uiState.collectAsStateWithLifecycle()
+    val state by vm.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(state.isLoggedIn)
     {
@@ -53,13 +53,13 @@ fun LoginScreen(onLoggedIn: () -> Unit = {}, onRegisterClick: () -> Unit = {}, V
                 {
                     EmailField(
                         value = state.email,
-                        onValueChange = VM::onEmailChange,
+                        onValueChange = vm::onEmailChange,
                         errorText = state.fieldErrors["email"]
                     )
 
                     PasswordField(
                         value = state.password,
-                        onValueChange = VM::onPasswordChange,
+                        onValueChange = vm::onPasswordChange,
                         errorText = state.fieldErrors["password"]
                     )
 
@@ -74,7 +74,7 @@ fun LoginScreen(onLoggedIn: () -> Unit = {}, onRegisterClick: () -> Unit = {}, V
 
                     Spacer(modifier = Modifier.height(20.dp))
 
-                    RedButton(onClick = VM::login, isLoading = state.isLoading, text = "Iniciar Sesion")
+                    RedButton(onClick = vm::login, isLoading = state.isLoading, text = "Iniciar Sesion")
                 }
             }
             Spacer(modifier = Modifier.height(15.dp))
