@@ -301,7 +301,7 @@ fun capturarPokemon() {
 }
 
 
-@Preview
+@Preview(showBackground = true)
 @Composable
 fun preview() {
     PokemonTheme {
