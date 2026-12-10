@@ -9,7 +9,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
@@ -28,11 +27,8 @@ import com.example.proyecto_api_pokemon.ui.components.LoadingView
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 
-fun MyPokemonScreen(
-    onPokemonClick: (Int) -> Unit = {},
-    onCapturar: () -> Unit = {},
-    vm: PokemonListViewModel = viewModel(factory = PokemonListViewModel.Factory)
-) {
+fun MyPokemonScreen(onPokemonClick: (Int) -> Unit = {}, onCapturar: () -> Unit = {}, vm: PokemonListViewModel = viewModel(factory = PokemonListViewModel.Factory))
+{
     val state by vm.uiState.collectAsStateWithLifecycle()
     val estaRefrescando by vm.isRefreshing.collectAsStateWithLifecycle()
     val tipoSeleccionado by vm.selectedType.collectAsStateWithLifecycle()
@@ -40,7 +36,8 @@ fun MyPokemonScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val listState = rememberLazyListState()
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(Unit)
+    {
         vm.messages.collect { mensaje ->
             snackbarHostState.showSnackbar(mensaje)
         }
@@ -49,62 +46,39 @@ fun MyPokemonScreen(
     val equipo = (state as? UiState.Success)?.data.orEmpty()
     val tiposDelEquipo = equipo.flatMap { it.tipos }.distinct()
 
-    LaunchedEffect(tiposDelEquipo) {
-        if (tipoSeleccionado != null && tipoSeleccionado !in tiposDelEquipo) {
+    LaunchedEffect(tiposDelEquipo)
+    {
+        if (tipoSeleccionado != null && tipoSeleccionado !in tiposDelEquipo)
+        {
             vm.selectType(null)
         }
     }
 
-    val listaFiltrada = if (tipoSeleccionado == null) {
-        equipo
-    } else {
-        equipo.filter { tipoSeleccionado in it.tipos }
-    }
+    val listaFiltrada =
+        if (tipoSeleccionado == null) { equipo }
+        else { equipo.filter { tipoSeleccionado in it.tipos } }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-        ) {
-            // Encabezado
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Mi equipo",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = "${equipo.size} Pokémon capturados",
-                        style = MaterialTheme.typography.bodySmall
-                    )
+    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+    {
+        Column(modifier = Modifier.fillMaxSize().statusBarsPadding())
+        {
+            Row(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically)
+            {
+                Column(modifier = Modifier.weight(1f))
+                {
+                    Text(text = "Mi equipo", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text(text = "${equipo.size} Pokémon capturados", style = MaterialTheme.typography.bodySmall)
                 }
             }
 
-            // Chips de filtro por tipo
-            if (tiposDelEquipo.isNotEmpty()) {
-                Row(
-                    modifier = Modifier
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    FilterChip(
-                        selected = tipoSeleccionado == null,
-                        onClick = { vm.selectType(null) },
-                        label = { Text("Todos") }
-                    )
-                    for (tipo in tiposDelEquipo) {
+            if (tiposDelEquipo.isNotEmpty())
+            {
+                Row(modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp))
+                {
+                    FilterChip(selected = tipoSeleccionado == null, onClick = { vm.selectType(null) }, label = { Text("Todos") })
+
+                    for (tipo in tiposDelEquipo)
+                    {
                         FilterChip(
                             selected = tipoSeleccionado == tipo,
                             onClick = { vm.selectType(tipo) },
@@ -114,22 +88,16 @@ fun MyPokemonScreen(
                 }
             }
 
-            // Contenido principal con Pull-to-Refresh
-            PullToRefreshBox(
-                isRefreshing = estaRefrescando,
-                onRefresh = vm::refresh,
-                modifier = Modifier.weight(1f)
-            ) {
-                when (val s = state) {
+            PullToRefreshBox(isRefreshing = estaRefrescando, onRefresh = vm::refresh, modifier = Modifier.weight(1f))
+            {
+                when (val s = state)
+                {
                     UiState.Loading -> LoadingView()
-
-                    is UiState.Error -> ErrorView(
-                        mensaje = s.message,
-                        onRetry = vm::load //
-                    )
+                    is UiState.Error -> ErrorView(mensaje = s.message, onRetry = vm::load)
 
                     is UiState.Success -> {
-                        if (s.data.isEmpty()) {
+                        if (s.data.isEmpty())
+                        {
                             EmptyView(
                                 mensaje = "Aún no has capturado ningún Pokémon",
                                 textoBoton = "Capturar mi primer Pokémon",
@@ -143,10 +111,7 @@ fun MyPokemonScreen(
                                 verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
                                 items(listaFiltrada, key = { it.id }) { pokemon ->
-                                    CardPokemon(
-                                        pokemon = pokemon,
-                                        onClick = { onPokemonClick(pokemon.id) }
-                                    )
+                                    CardPokemon(pokemon = pokemon, onClick = { onPokemonClick(pokemon.id) })
                                 }
                             }
                         }
@@ -155,7 +120,6 @@ fun MyPokemonScreen(
             }
         }
 
-        // Botón flotante para capturar
         ExtendedFloatingActionButton(
             onClick = onCapturar,
             expanded = listState.firstVisibleItemIndex == 0,
@@ -163,15 +127,9 @@ fun MyPokemonScreen(
             text = { Text("Capturar") },
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(16.dp)
+            modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp)
         )
 
-        // Mensajes Snackbar (ej. "Pikachu fue liberado")
-        SnackbarHost(
-            hostState = snackbarHostState,
-            modifier = Modifier.align(Alignment.BottomCenter)
-        )
+        SnackbarHost(hostState = snackbarHostState, modifier = Modifier.align(Alignment.BottomCenter))
     }
 }
