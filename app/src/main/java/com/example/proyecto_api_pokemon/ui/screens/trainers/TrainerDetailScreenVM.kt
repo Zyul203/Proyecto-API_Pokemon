@@ -17,21 +17,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 
-class TrainerDetailViewModel(
-    private val id: Int,
-    private val repository: TrainerRepository,
-    private val tokenManager: TokenManager
-) : ViewModel() {
-
+class TrainerDetailViewModel(private val id: Int, private val repository: TrainerRepository, private val tokenManager: TokenManager) : ViewModel()
+{
     private val _uiState = MutableStateFlow<UiState<TrainerDto>>(UiState.Loading)
     val uiState: StateFlow<UiState<TrainerDto>> = _uiState.asStateFlow()
 
     private val _isMe = MutableStateFlow(false)
-    val isMe: StateFlow<Boolean> = _isMe.asStateFlow()
 
-    init {
-        load()
-    }
+    init { load() }
 
     fun load() {
         viewModelScope.launch {

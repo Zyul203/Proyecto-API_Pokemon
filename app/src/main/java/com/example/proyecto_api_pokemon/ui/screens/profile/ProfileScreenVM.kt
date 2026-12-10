@@ -45,16 +45,14 @@ class ProfileViewModel(
     private val authRepository: AuthRepository,
     private val trainerRepository: TrainerRepository,
     private val tokenManager: TokenManager
-) : ViewModel() {
-
+) : ViewModel()
+{
     private val _uiState = MutableStateFlow(ProfileUiState())
     val uiState: StateFlow<ProfileUiState> = _uiState.asStateFlow()
 
     private var myId: Int? = null
 
-    init {
-        load()
-    }
+    init { load() }
 
     fun load() {
         viewModelScope.launch {

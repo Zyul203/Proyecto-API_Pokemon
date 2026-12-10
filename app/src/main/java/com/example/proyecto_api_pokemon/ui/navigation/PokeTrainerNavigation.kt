@@ -129,7 +129,6 @@ fun PokeTrainerNavigation(container: AppContainer) {
                         id = key.id,
                         onBack = { navigator.goBack() },
                         onPokemonClick = { id -> navigator.navigate(PokemonDetail(id)) },
-                        onEditProfile = { navigator.switchTab(TopLevelDestination.PROFILE) },
                     )
                 }
                 entry<Profile> {

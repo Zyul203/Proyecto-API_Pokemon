@@ -31,7 +31,6 @@ fun TrainersScreen(onTrainerClick: (Int) -> Unit = {}, vm: TrainersViewModel = v
 {
     val state by vm.uiState.collectAsStateWithLifecycle()
     val isRefreshing by vm.isRefreshing.collectAsStateWithLifecycle()
-    val myId by vm.myId.collectAsStateWithLifecycle()
 
     Scaffold(contentWindowInsets = WindowInsets(0),
         topBar = {
@@ -42,29 +41,20 @@ fun TrainersScreen(onTrainerClick: (Int) -> Unit = {}, vm: TrainersViewModel = v
     ) { padding ->
         PullToRefreshBox(isRefreshing = isRefreshing, onRefresh = vm::refresh, modifier = Modifier.fillMaxSize().padding(padding))
         {
-            when (val s = state) {
+            when (val s = state)
+            {
                 UiState.Loading -> LoadingView()
-
-                is UiState.Error -> ErrorView(
-                    mensaje = s.message,
-                    onRetry = vm::load
-                )
+                is UiState.Error -> ErrorView(mensaje = s.message, onRetry = vm::load)
 
                 is UiState.Success -> {
                     if (s.data.isEmpty()) {
                         EmptyView(mensaje = "No hay entrenadores registrados")
-                    } else {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
+                    } else
+                    {
+                        LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp))
+                        {
                             items(s.data, key = { it.id }) { trainer ->
-
-                                CardTrainer(
-                                    entrenador = trainer,
-                                    onClick = { onTrainerClick(trainer.id) }
-                                )
+                                CardTrainer(entrenador = trainer, onClick = { onTrainerClick(trainer.id) })
                             }
                         }
                     }

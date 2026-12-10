@@ -52,12 +52,8 @@ import com.example.proyecto_api_pokemon.ui.components.getPokemonTypeColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TrainerDetailScreen(
-    id: Int,
-    onBack: () -> Unit = {},
-    onPokemonClick: (Int) -> Unit = {},
-    vm: TrainerDetailViewModel = viewModel(factory = TrainerDetailViewModel.factory(id))
-) {
+fun TrainerDetailScreen(id: Int, onBack: () -> Unit = {}, onPokemonClick: (Int) -> Unit = {}, vm: TrainerDetailViewModel = viewModel(factory = TrainerDetailViewModel.factory(id)))
+{
     val state by vm.uiState.collectAsStateWithLifecycle()
 
     Scaffold(
