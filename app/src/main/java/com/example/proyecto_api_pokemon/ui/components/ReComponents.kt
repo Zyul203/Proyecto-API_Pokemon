@@ -516,7 +516,6 @@ fun EditPokemonLevelCard(
                 }
             }
 
-            // Slider (1 a 100)
             Slider(
                 value = nivelActual.toFloat(),
                 onValueChange = { onNivelChange(it.toInt()) },

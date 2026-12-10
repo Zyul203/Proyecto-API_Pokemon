@@ -139,7 +139,7 @@ fun EditPokemonScreen(
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
-                    // Cabecera con el sprite actual
+                    //
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -160,7 +160,7 @@ fun EditPokemonScreen(
                         }
                     }
 
-                    // Campo Nombre
+                    //
                     OutlinedTextField(
                         value = state.nombre,
                         onValueChange = { if (it.length <= 255) vm.onNombreChange(it) },
@@ -188,7 +188,7 @@ fun EditPokemonScreen(
                         modifier = Modifier.fillMaxWidth()
                     )
 
-                    // Campo Tipo(s)
+                    //
                     OutlinedTextField(
                         value = state.tipo,
                         onValueChange = vm::onTipoChange,
@@ -203,7 +203,7 @@ fun EditPokemonScreen(
                         modifier = Modifier.fillMaxWidth()
                     )
 
-                    // Chips rápidos de tipos
+                    //
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.horizontalScroll(rememberScrollState())

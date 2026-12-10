@@ -127,7 +127,4 @@ class RegisterViewModel(private val repositorio: AuthRepository) : ViewModel()
             }
         }
     }
-
-
-
 }

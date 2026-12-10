@@ -60,7 +60,6 @@ fun TrainersScreen(onTrainerClick: (Int) -> Unit = {}, vm: TrainersViewModel = v
                             verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             items(s.data, key = { it.id }) { trainer ->
-                                val esMiUsuario = trainer.id == myId
 
                                 CardTrainer(
                                     entrenador = trainer,

@@ -52,8 +52,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.proyecto_api_pokemon.ui.UiState
 import com.example.proyecto_api_pokemon.ui.components.ConfirmDialog
 import com.example.proyecto_api_pokemon.ui.components.EmailField
+import com.example.proyecto_api_pokemon.ui.components.ErrorView
 import com.example.proyecto_api_pokemon.ui.components.LoadingView
 import com.example.proyecto_api_pokemon.ui.components.RegionDropdown
 import com.example.proyecto_api_pokemon.ui.components.TrainerAvatar
@@ -103,32 +105,15 @@ fun ProfileScreen(
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { padding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
+        Box(modifier = Modifier.fillMaxSize().padding(padding))
+        {
             when {
                 state.isLoading -> LoadingView()
 
-                state.loadError != null -> Column(
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Text(
-                        text = state.loadError!!,
-                        color = MaterialTheme.colorScheme.error
-                    )
-                    Button(onClick = vm::load) {
-                        Text("Reintentar")
-                    }
-                    OutlinedButton(onClick = vm::logout) {
-                        Text("Cerrar sesión")
-                    }
-                }
+                state.loadError != null -> ErrorView(
+                mensaje = state.loadError!!,
+                onRetry = vm::load
+            )
 
                 else -> Column(
                     modifier = Modifier
@@ -140,7 +125,6 @@ fun ProfileScreen(
                 ) {
                     val total = state.trainer?.pokemon?.size ?: state.trainer?.pokemonCount ?: 0
 
-                    // Encabezado con avatar y resumen
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         TrainerAvatar(
                             nombre = state.trainer?.name.orEmpty(),

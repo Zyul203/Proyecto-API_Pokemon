@@ -56,186 +56,99 @@ fun TrainerDetailScreen(
     id: Int,
     onBack: () -> Unit = {},
     onPokemonClick: (Int) -> Unit = {},
-    onEditProfile: () -> Unit = {},
     vm: TrainerDetailViewModel = viewModel(factory = TrainerDetailViewModel.factory(id))
 ) {
     val state by vm.uiState.collectAsStateWithLifecycle()
-    val isMe by vm.isMe.collectAsStateWithLifecycle()
 
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         topBar = {
             TopAppBar(
-                title = {
-                    Text(
-                        text = (state as? UiState.Success)?.data?.name ?: "Entrenador",
-                        fontWeight = FontWeight.Bold
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Atrás"
-                        )
+                title = { Text(text = "Entrenador", fontWeight = FontWeight.Bold) },
+                navigationIcon = { IconButton(onClick = onBack) {
+                        Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Atrás")
                     }
                 }
             )
         }
     ) { padding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
+        Box(modifier = Modifier.fillMaxSize().padding(padding))
+        {
             when (val s = state) {
                 UiState.Loading -> LoadingView()
 
-                is UiState.Error -> ErrorView(
-                    mensaje = s.message,
-                    onRetry = vm::load
-                )
-
-                is UiState.Success -> TrainerContent(
-                    trainer = s.data,
-                    isMe = isMe,
-                    onPokemonClick = onPokemonClick,
-                    onEditProfile = onEditProfile
-                )
+                is UiState.Error -> ErrorView(mensaje = s.message, onRetry = vm::load)
+                is UiState.Success -> TrainerContent(trainer = s.data, onPokemonClick = onPokemonClick)
             }
         }
     }
 }
 
 @Composable
-private fun TrainerContent(
-    trainer: TrainerDto,
-    isMe: Boolean,
-    onPokemonClick: (Int) -> Unit,
-    onEditProfile: () -> Unit
-) {
+private fun TrainerContent(trainer: TrainerDto, onPokemonClick: (Int) -> Unit)
+{
     val equipo = trainer.pokemon.orEmpty()
-    val desde = trainer.createdAt?.takeIf { it.length >= 7 }
+    val fecha = trainer.createdAt?.takeIf { it.length >= 7 }
         ?.let { "${it.substring(5, 7)}/${it.substring(0, 4)}" }
 
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
+    LazyVerticalGrid(columns = GridCells.Fixed(2), modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp))
+    {
+        item(span = { GridItemSpan(maxLineSpan) })
+        {
+            Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp))
+            {
                 TrainerAvatar(nombre = trainer.name, tamano = 88.dp)
-
-                Text(
-                    text = trainer.name,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold
-                )
+                Text(text = trainer.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
 
                 AssistChip(
                     onClick = {},
                     label = { Text(trainer.region) },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Default.LocationOn,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
+                    leadingIcon = { Icon(imageVector = Icons.Default.LocationOn, contentDescription = null, modifier = Modifier.size(18.dp)) }
                 )
 
-                Card(
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                    ),
-                    shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 16.dp),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                text = "${equipo.size}",
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = "Pokémon",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow), shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth())
+                {
+                    Row(modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically)
+                    {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally)
+                        {
+                            Text(text = "${equipo.size}", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                            Text(text = "Pokémon", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
 
                         VerticalDivider(modifier = Modifier.height(32.dp))
 
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                text = desde ?: "-",
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = "Entrenador desde",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                        Column(horizontalAlignment = Alignment.CenterHorizontally)
+                        {
+                            Text(text = fecha ?: "-", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                            Text(text = "Entrenador desde", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
             }
         }
 
-        if (equipo.isEmpty()) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
+        if (equipo.isEmpty())
+        {
+            item(span = { GridItemSpan(maxLineSpan) })
+            {
                 EmptyView(mensaje = "Este entrenador aún no tiene Pokémon")
             }
-        } else {
+        } else
+        {
             items(equipo, key = { it.id }) { poke ->
                 val colorTipo = getPokemonTypeColor(poke.tipos.firstOrNull().orEmpty()).color
 
-                ElevatedCard(
-                    onClick = { onPokemonClick(poke.id) },
-                    shape = RoundedCornerShape(16.dp)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Surface(
-                            modifier = Modifier.size(96.dp),
-                            shape = RoundedCornerShape(12.dp),
-                            color = colorTipo.copy(alpha = 0.22f)
-                        ) {
-                            PokemonSprite(
-                                spriteUrl = poke.spriteUrl,
-                                contentDescription = poke.nombre,
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(8.dp)
-                            )
+                ElevatedCard(onClick = { onPokemonClick(poke.id) }, shape = RoundedCornerShape(16.dp))
+                {
+                    Column(modifier = Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp))
+                    {
+                        Surface(modifier = Modifier.size(96.dp), shape = RoundedCornerShape(12.dp), color = colorTipo.copy(alpha = 0.22f))
+                        {
+                            PokemonSprite(spriteUrl = poke.spriteUrl, contentDescription = poke.nombre, modifier = Modifier.fillMaxSize().padding(8.dp))
                         }
 
-                        Text(
-                            text = poke.nombre,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-
+                        Text(text = poke.nombre, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         LevelBadge(level = poke.nivel)
                     }
                 }
